@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenova Studio</title>
+  <style>
+    :root { --pink:#ff0050; --green:#25D366; --gold:#ffb800; --bg:#0f0f0f; --card:#1e1e1e; }
+    * { box-sizing:border-box }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:white; padding-bottom:78px; overflow-x:hidden }
+    .top { background:#000; padding:14px; text-align:center; font-size:20px; font-weight:bold; border-bottom:2px solid var(--pink); display:flex; align-items:center; justify-content:center; gap:10px }
+    .logo { width:35px;height:35px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;animation:spin 4s linear infinite }
+    @keyframes spin { to { transform:rotate(360deg) } }
+    @keyframes float { 50% { transform:translateY(-10px) } }
+    @keyframes glow { 50% { box-shadow:0 0 30px #ff6600 } }
+    .logoBig { width:110px;height:110px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:55px;font-weight:bold;margin:20px auto;animation:float 2s infinite }
+    .card { background:var(--card);margin:15px;padding:18px;border-radius:16px }
+    button { background:var(--pink);color:white;border:none;padding:14px 20px;border-radius:25px;font-size:17px;width:100%;margin-top:10px;font-weight:bold;cursor:pointer }
+    .waBtn { background:var(--green)!important }
+    input,select,textarea { width:100%;padding:12px;margin-top:8px;border-radius:10px;border:none;font-size:16px;box-sizing:border-box }
+    .price { color:#00ff88;font-weight:bold }
+    .bottom { position:fixed;bottom:0;width:100%;background:#000;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #333;z-index:5 }
+    .bottom span { font-size:13px }
+    .nav { border:none;background:none;color:#aaa;padding:4px 12px;width:auto;margin:0 }
+    .nav.active { color:var(--pink);font-weight:bold }
+    .hidden { display:none }
+    .welcome { text-align:center;padding:30px 20px }
+    .welcome h1 { font-size:32px;margin:5px }
+    .welcome p { color:#aaa;font-size:16px }
+    .tag { background:var(--card);padding:8px 15px;border-radius:20px;font-size:13px;display:inline-block;margin:3px }
+    .warCard { background:linear-gradient(135deg,var(--pink),#ff6600);text-align:center;animation:glow 2s infinite }
+    .service { display:flex;justify-content:space-between;align-items:center }
+    .service strong { font-size:17px }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="logo">Z</div> ZENOVA STUDIO</header>
+
+  <main id="home">
+    <section class="welcome">
+      <div class="logoBig">Z</div>
+      <h1>Welcome to Zenova</h1>
+      <p>Create, grow and dominate with us.</p>
+      <div><span class="tag">Branding</span><span class="tag">Design</span><span class="tag">Social</span></div>
+    </section>
+    <section class="card warCard">
+      <h2>Creator War</h2>
+      <p>Complete challenges and win rewards.</p>
+      <button onclick="showPage('war')">Enter War</button>
+    </section>
+  </main>
+
+  <main id="services" class="hidden">
+    <section class="card"><h2>Services</h2></section>
+    <section class="card service"><div><strong>Logo Design</strong><p>Custom brand identity</p></div><span class="price">$25</span></section>
+    <section class="card service"><div><strong>Social Media Kit</strong><p>Posts and stories</p></div><span class="price">$40</span></section>
+    <section class="card service"><div><strong>Full Brand Package</strong><p>Complete visual identity</p></div><span class="price">$90</span></section>
+  </main>
+
+  <main id="war" class="hidden">
+    <section class="card warCard">
+      <h2>Creator War</h2>
+      <p>Daily challenge: share your latest design.</p>
+      <button onclick="completeChallenge()">Complete challenge</button>
+    </section>
+  </main>
+
+  <main id="account" class="hidden">
+    <section class="card">
+      <h2>Start a Project</h2>
+      <form onsubmit="submitProject(event)">
+        <label>Name</label><input required name="name" placeholder="Your name">
+        <label>Service</label><select name="service"><option>Logo Design</option><option>Social Media Kit</option><option>Full Brand Package</option></select>
+        <label>Details</label><textarea required name="details" rows="4" placeholder="Tell us about your project"></textarea>
+        <button type="submit">Send Request</button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="nav active" data-page="home" onclick="showPage('home')">Home</button>
+    <button class="nav" data-page="services" onclick="showPage('services')">Services</button>
+    <button class="nav" data-page="war" onclick="showPage('war')">War</button>
+    <button class="nav" data-page="account" onclick="showPage('account')">Account</button>
+  </nav>
+
+  <script>
+    function showPage(page) {
+      document.querySelectorAll('main').forEach(section => section.classList.add('hidden'));
+      document.getElementById(page).classList.remove('hidden');
+      document.querySelectorAll('.nav').forEach(button => button.classList.toggle('active', button.dataset.page === page));
+    }
+    function completeChallenge() { alert('Challenge submitted! Keep creating.'); }
+    function submitProject(event) {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      alert('Thanks, ' + data.get('name') + '! Your project request has been received.');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
